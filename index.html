@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regency Café | A London Institution Since 1946</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables for Theme --- */
+        :root {
+            --warm-cream: #F5F2ED;
+            --heritage-green: #4A5D3A;
+            --deep-navy: #1A2A40;
+            --charcoal: #333333;
+            --aged-wood: #A0826D;
+            --light-gray: #f4f4f4;
+            --white: #FFFFFF;
+        }
+
+        /* --- Global Styles & Resets --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: #cf7a7a;
+            background-color: #0c0d1b;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            color: #acb7c5;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+            font-size: 1.1rem;
+            color: #555;
+        }
+        
+        /* --- Buttons --- */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--heritage-green);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #3a4a2d;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: var(--white);
+            padding: 20px 0;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deep-navy);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--charcoal);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--heritage-green);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--charcoal);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+                        url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.7);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        /* --- Heritage Introduction --- */
+        .heritage-intro {
+            background-color: var(--warm-cream);
+        }
+
+        .heritage-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .heritage-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .heritage-text h2 {
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 20px;
+        }
+
+        .heritage-text p {
+            font-size: 1.1rem;
+            color: var(--charcoal);
+        }
+
+        .divider {
+            width: 80px;
+            height: 3px;
+            background-color: var(--heritage-green);
+            margin: 30px 0;
+        }
+
+        /* --- Visit Section --- */
+        .visit-section .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .visit-info h2 {
+            font-size: 2.5rem;
+            color: #559cff;
+            margin-bottom: 20px;
+        }
+
+        .visit-info ul {
+            list-style: none;
+        }
+
+        .visit-info li {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            font-size: 1.05rem;
+        }
+        
+        .visit-info i {
+            color: var(--heritage-green);
+            font-size: 1.2rem;
+            margin-right: 15px;
+            margin-top: 4px;
+        }
+
+        .map-placeholder {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            height: 350px;
+            border: 1px solid #ddd;
+        }
+        .map-placeholder iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Primary CTA Section --- */
+        .cta-primary-section {
+            background: linear-gradient(rgba(26, 42, 64, 0.85), rgba(26, 42, 64, 0.85)),
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80') no-repeat center center/cover;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-primary-section h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-primary-section p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+        
+        .cta-primary-section .btn-primary {
+            font-size: 1.1rem;
+            padding: 15px 35px;
+        }
+
+        /* --- Menu Section --- */
+        .menu-section {
+            background-color: var(--light-gray);
+        }
+
+        .menu-category {
+            margin-bottom: 50px;
+        }
+        .menu-category h3 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1.5rem;
+            color: var(--heritage-green);
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-item {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .menu-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .menu-item-content {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            flex-grow: 1;
+        }
+
+        .menu-item-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--deep-navy);
+        }
+        .menu-item-content p {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        .menu-item-price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--heritage-green);
+        }
+
+        /* --- Media Section --- */
+        .media-section .container {
+            text-align: center;
+        }
+        .media-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-top: 40px;
+        }
+        .media-logos img {
+            max-height: 50px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: filter 0.3s ease, opacity 0.3s ease;
+        }
+        .media-logos img:hover {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+        .media-video {
+            margin-top: 50px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+        }
+        .media-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Review Section --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .review-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        .review-card i.quote {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 3rem;
+            color: var(--heritage-green);
+            opacity: 0.2;
+        }
+        .review-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .review-card .review-author {
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+        .review-card .review-source {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* --- Merchandise Section --- */
+        .merchandise-section {
+            background-color: var(--light-gray);
+        }
+        
+        .merchandise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .merch-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .merch-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .merch-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .merch-item-content {
+            padding: 20px;
+        }
+
+        .merch-item-content h3 {
+            font-size: 1.4rem;
+            color: var(--deep-navy);
+            margin-bottom: 10px;
+        }
+
+        .merch-item-content p {
+            font-size: 0.95rem;
+            color: var(--charcoal);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--deep-navy);
+            color: var(--white);
+            padding: 50px 0 20px 0;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-column h4 {
+            font-family: 'Lato', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s ease;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+
+        /* --- Mobile Responsiveness --- */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav ul {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+
+            nav ul.active {
+                left: 0;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .hero-cta .btn {
+                width: 80%;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .heritage-grid, .visit-section .container {
+                grid-template-columns: 1fr;
+            }
+
+            .map-placeholder {
+                height: 250px;
+            }
+
+            .cta-primary-section h2 {
+                font-size: 2.2rem;
+            }
+            
+            .menu-item {
+                flex-direction: column;
+            }
+            .menu-item img {
+                width: 100%;
+                height: 200px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-column ul {
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="header-container container">
+            <a href="#" class="logo">REGENCY CAFÉ</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#heritage">Heritage</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#visit">Visit Us</a></li>
+                    <!-- <li><a href="#media">Media</a></li> -->
+                    
+                   <li>
+  <a href="https://example.com/order"
+     target="_blank"
+     style="
+       display:inline-block;
+       padding:10px 22px;
+       background-color:#1f3b2c;
+       color:#ffffff;
+       font-size:15px;
+       font-weight:600;
+       text-decoration:none;
+       border-radius:4px;
+       line-height:1;
+     ">
+     Order Now
+  </a>
+</li>
+
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Regency Café</h1>
+                <p>A London institution serving classic British breakfasts since 1946.</p>
+                <div class="hero-cta">
+                    <a href="https://example.com/order" target="_blank" class="btn btn-primary">Order Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== HERITAGE INTRODUCTION ===== -->
+        <section id="heritage" class="heritage-intro">
+            <div class="container">
+                <div class="heritage-grid">
+                    <div class="heritage-image">
+                        <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" alt="Interior of a classic British cafe with formica tables and vintage decor.">
+                    </div>
+                    <div class="heritage-text">
+                        <h2>Our Heritage</h2>
+                        <div class="divider"></div>
+                        <p>The Regency Café has been serving Londoners and visitors for generations, offering traditional British comfort food in a setting that remains proudly unchanged. Located in the heart of Westminster, our café has maintained its authentic character and quality since first opening its doors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MENU SECTION ===== -->
+        <section id="menu" class="menu-section">
+            <div class="container">
+                <h2 class="section-title">Classic Menu</h2>
+                <p class="section-subtitle">Timeless dishes, prepared with care and served without fuss. Just honest, great British food.</p>
+                
+                <div class="menu-category">
+                    <h3>Breakfast</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Full English Breakfast">
+                            <div class="menu-item-content">
+                                <h4>Regency Full English</h4>
+                                <p>Two eggs, bacon, sausage, black pudding, beans, tomato, mushrooms, and toast.</p>
+                                <span class="menu-item-price">£9.50</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="https://i.postimg.cc/rsJcDZyQ/Eggs-on-Toast.png?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Eggs on Toast">
+                            <div class="menu-item-content">
+                                <h4>Eggs Your Way</h4>
+                                <p>Two free-range eggs on toast, with a choice of fried, scrambled, or poached.</p>
+                                <span class="menu-item-price">£4.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="menu-category">
+                    <h3>Lunch</h3>
+                    <div class="menu-grid">
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Bangers and Mash">
+                            <div class="menu-item-content">
+                                <h4>Bangers & Mash</h4>
+                                <p>Two premium sausages with creamy mashed potatoes and rich onion gravy.</p>
+                                <span class="menu-item-price">£8.95</span>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1165&q=80" alt="Fish and Chips">
+                            <div class="menu-item-content">
+                                <h4>Fish & Chips</h4>
+                                <p>Battered cod with chunky chips, mushy peas, and tartare sauce.</p>
+                                <span class="menu-item-price">£10.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===== VISIT THE CAFÉ SECTION ===== -->
+        <section id="visit" class="visit-section">
+            <div class="container">
+                <div class="visit-info">
+                    <h2>Visit the Café</h2>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> <strong>Address:</strong><br>17-19 Regency Street, London SW1P 4BY, United Kingdom</li>
+                        <li><i class="fas fa-clock"></i> <strong>Opening Hours:</strong><br>Monday - Friday: 7:00 AM - 3:00 PM<br>Saturday: 8:00 AM - 3:00 PM<br>Sunday: 8:00 AM - 2:00 PM</li>
+                        <li><i class="fas fa-phone"></i> <strong>Phone:</strong><br>+44 20 7821 6596</li>
+                        <li><i class="fas fa-info-circle"></i> <strong>Details:</strong><br>Walk-ins welcome. We look forward to seeing you.</li>
+                    </ul>
+                </div>
+                <div class="map-placeholder">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.8683495307363!2d-0.1344060842295582!3d51.49492897963728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x487604d5175c5b43%3A0x9ed5e6b6c7d8c1b!2sRegency%20Caf%C3%A9!5e0!3m2!1sen!2suk!4v1678886450123!5m2!1sen!2suk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== MEDIA SECTION ===== -->
+        <!-- <section id="media" class="media-section">
+            <div class="container">
+                <h2 class="section-title">As Seen In</h2>
+                <p class="section-subtitle">Proudly featured by leading publications and filmmakers as a true London landmark.</p>
+                <div class="media-logos">-->
+                    <!-- Using reliable logo sources -->
+                    <!--<img src="https://logo.clearbit.com/bbc.com" alt="BBC News Logo">
+                    <img src="https://logo.clearbit.com/timeout.com" alt="Time Out Logo">
+                    <img src="https://logo.clearbit.com/theguardian.com" alt="The Guardian Logo">
+                    <img src="https://logo.clearbit.com/condenast.com" alt="Conde Nast Traveler Logo">
+                    <img src="https://logo.clearbit.com/warnerbros.com" alt="Warner Bros Logo">
+                </div>
+                <div class="media-video">-->
+                    <!-- Embedded YouTube Video -->
+                    <!--<iframe src="https://www.youtube.com/embed/2j2JhS_2jwA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section> -->
+
+        <!-- ===== REVIEW SECTION ===== -->
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <h2 class="section-title">What Our Visitors Say</h2>
+                <p class="section-subtitle">Don't just take our word for it. Here's what people are saying about their experience.</p>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <i class="fas fa-quote-left quote"></i>
+                        <p>An absolute classic! The Full English is the best I've had in London. The atmosphere is a genuine trip back in time. A must-visit for any tourist.</p>
+                        <div class="review-author">— Alex J.</div>
+                        <div class="review-source">Google Maps</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left quote"></i>
+                        <p>This place is the real deal. No frills, just fantastic, honest food. The staff are friendly and efficient. It feels like the heart of old London is still beating here.</p>
+                        <div class="review-author">— Maria S.</div>
+                        <div class="review-source">TripAdvisor</div>
+                    </div>
+                    <div class="review-card">
+                        <i class="fas fa-quote-left quote"></i>
+                        <p>Love the retro vibe! The coffee is strong, the food is delicious, and the prices are reasonable. It's always busy, but the service is quick. A true gem.</p>
+                        <div class="review-author">— David L.</div>
+                        <div class="review-source">Yelp</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PRIMARY CTA SECTION ===== -->
+        <section class="cta-primary-section">
+            <div class="container">
+                <h2>Order for Collection</h2>
+                <p>Enjoy our classic British breakfasts, lunches, and beverages with the convenience of online ordering. Skip the queue and collect your order at your preferred time.</p>
+                <a href="https://example.com/order" target="_blank" class="btn btn-primary">Order Collection Now</a>
+            </div>
+        </section>
+
+        <!-- ===== MERCHANDISE SECTION ===== -->
+        <section id="merchandise" class="merchandise-section">
+            <div class="container">
+                <h2 class="section-title">Take Home a Piece of Regency</h2>
+                <p class="section-subtitle">Our exclusive merchandise collection features our iconic mugs and gift sets, perfect for remembering your visit or sharing a piece of London with others.</p>
+                <div class="merchandise-grid">
+                    <div class="merch-item">
+                        <img src="https://i.postimg.cc/tJZqMN9K/classic.png?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Black Regency Cafe gift box with three mugs.">
+                        <div class="merch-item-content">
+                            <h3>The Classic Collection</h3>
+                            <p>A sleek black box containing three of our signature mugs, featuring classic café branding.</p>
+                        </div>
+                    </div>
+                    <div class="merch-item">
+                        <img src="https://i.postimg.cc/d173bYB5/The-Heritage-Set.png?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1180&q=80" alt="Union Jack themed Regency Cafe gift box with three mugs.">
+                        <div class="merch-item-content">
+                            <h3>The Heritage Set</h3>
+                            <p>Celebrate our London roots with this special edition gift box, adorned with the Union Jack.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-about">
+                    <div class="footer-logo">REGENCY CAFÉ</div>
+                    <p>Serving classic British breakfast and lunch in the heart of London since 1946. An independent, family-run establishment committed to tradition and quality.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Visit Us</h4>
+                    <ul>
+                        <li>17-19 Regency Street</li>
+                        <li>London, SW1P 4BY</li>
+                        <li><a href="tel:+442078216596">+44 20 7821 6596</a></li>
+                        <li><a href="mailto:hello@regencycafe.co.uk">hello@regencycafe.co.uk</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#visit">Find Us</a></li>
+                        <li><a href="#media">Press</a></li>
+                        <li><a href="https://example.com/privacy" target="_blank">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Follow Us</h4>
+                    <ul>
+                        <li><a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i> Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+              <p>© 2026 Regency Café. All Rights Reserved By Zannatul. Independent café. Website for informational purposes only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Toggle
+            const hamburger = document.querySelector('.hamburger');
+            const navUl = document.querySelector('nav ul');
+
+            hamburger.addEventListener('click', () => {
+                navUl.classList.toggle('active');
+            });
+
+            // Close mobile menu when a link is clicked
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navUl.classList.contains('active')) {
+                        navUl.classList.remove('active');
+                    }
+                });
+            });
+
+            // Smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
